@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<YOUR_GITHUB>/idp-platform-day1.git
+    repoURL: https://github.com/abdallauno1/idp-platform-day1.git
     targetRevision: main
     path: sample-service-fastapi/k8s/overlays/dev
   destination:
