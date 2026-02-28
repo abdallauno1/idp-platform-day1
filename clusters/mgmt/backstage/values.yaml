@@ -1,0 +1,52 @@
+# Backstage Helm values (Day 1)
+# Minimal config for local demo. For production: external DB, ingress, auth, etc.
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 7007
+
+appConfig:
+  app:
+    title: "Abdalla Mady — Internal Developer Platform (Day 1)"
+    baseUrl: "http://localhost:7007"
+
+  backend:
+    baseUrl: "http://localhost:7007"
+    listen:
+      port: 7007
+    database:
+      client: better-sqlite3
+      connection: ":memory:"
+
+  catalog:
+    locations:
+      - type: file
+        target: /app/catalog/catalog-info.yaml
+
+extraVolumeMounts:
+  - name: backstage-catalog
+    mountPath: /app/catalog
+
+extraVolumes:
+  - name: backstage-catalog
+    configMap:
+      name: backstage-catalog
+
+extraObjects:
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: backstage-catalog
+      namespace: backstage
+    data:
+      catalog-info.yaml: |
+        apiVersion: backstage.io/v1alpha1
+        kind: Location
+        metadata:
+          name: idp-day1
+          description: Day 1 catalog location
+        spec:
+          targets:
+            - ./entities/sample-service.yaml

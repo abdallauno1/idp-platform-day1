@@ -1,0 +1,19 @@
+%% Day 1 — IDP with Backstage + Argo CD (MVP)
+flowchart LR
+  Dev[Developer] --> BS[Backstage Portal]
+
+  BS -->|Catalog + TechDocs| Cat[Software Catalog]
+  BS -->|Links to GitOps| ArgoUI[Argo CD UI]
+
+  subgraph MgmtCluster[Management Cluster (idp-mgmt)]
+    Argo[Argo CD]
+    BSApp[Backstage]
+  end
+
+  subgraph WorkloadCluster[Workload Cluster DEV (idp-dev)]
+    Svc[Sample Service]
+  end
+
+  Dev -->|Git Push| Git[GitHub Repo]
+  Git --> Argo
+  Argo -->|Sync manifests| Svc

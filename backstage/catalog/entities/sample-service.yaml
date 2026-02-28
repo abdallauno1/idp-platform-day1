@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-service-fastapi
+  description: Sample FastAPI service deployed via Argo CD (Day 1)
+  annotations:
+    backstage.io/techdocs-ref: dir:../../techdocs/sample-service
+spec:
+  type: service
+  lifecycle: experimental
+  owner: team-platform
+  providesApis: []
